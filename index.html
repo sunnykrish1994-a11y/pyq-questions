@@ -6,18 +6,26 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <title>PYQ MCQ Quiz</title>
   <style>
-    body { font-family: sans-serif; padding: 16px; max-width: 600px; margin: auto;
-           background: var(--tg-theme-bg-color, #fff); color: var(--tg-theme-text-color, #000); }
-    button { display: block; width: 100%; margin: 8px 0; padding: 12px; font-size: 16px;
-             border: 1px solid #888; border-radius: 8px; background: #f2f2f2; color: #000; }
+    body { font-family: sans-serif; margin: 0 auto; padding: 16px; max-width: 600px; min-height: 100vh;
+           box-sizing: border-box; background: #eef2ff; color: #111827; }
+    h2 { margin: 0 0 8px; padding: 16px; border-radius: 14px; text-align: center; color: #fff;
+         background: linear-gradient(135deg, #4f46e5, #db2777); }
+    #timer { position: sticky; top: 8px; padding: 10px; border-radius: 10px; text-align: center;
+             font-size: 20px; font-weight: bold; background: #fde68a; }
+    #timer.low { background: #dc2626; color: #fff; }
+    #quiz p, #quiz h3 { background: #fff; padding: 14px; border-radius: 12px; border-left: 6px solid #4f46e5; }
     #quiz p { white-space: pre-line; }
-    button.right { background: #b7ebc0; }
-    button.wrong { background: #f6b8b8; }
+    button { display: block; width: 100%; margin: 10px 0; padding: 13px; font-size: 16px; color: #111827;
+             background: #fff; border: 2px solid #a5b4fc; border-radius: 12px; }
+    button.main { background: #4f46e5; border-color: #4f46e5; color: #fff; }
+    button.right { background: #bbf7d0; border-color: #16a34a; }
+    button.wrong { background: #fecaca; border-color: #dc2626; }
   </style>
 </head>
 <body>
   <h2>PYQ MCQ Quiz</h2>
   <p><i>10 questions from your paper. Answers are not from an official key.</i></p>
+  <div id="timer"></div>
   <div id="quiz"></div>
 
   <script>
@@ -43,6 +51,31 @@
     const quiz = document.getElementById('quiz');
     let number = 0, score = 0;
 
+    const secondsPerQuestion = 60;   // change this to give more or less time
+    const timer = document.getElementById('timer');
+    let endTime, clock;
+
+    function tick() {
+      const left = Math.max(0, Math.ceil((endTime - Date.now()) / 1000));
+      timer.textContent = '⏱ Time left: ' + Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0');
+      timer.className = left <= 60 ? 'low' : '';
+      if (left === 0) {
+        number = questions.length;
+        show();
+        timer.textContent = "⏰ Time's up!";
+      }
+    }
+
+    function start() {
+      number = 0;
+      score = 0;
+      endTime = Date.now() + questions.length * secondsPerQuestion * 1000;
+      clearInterval(clock);
+      clock = setInterval(tick, 500);
+      show();
+      tick();
+    }
+
     function add(tag, text) {
       const el = document.createElement(tag);
       el.textContent = text;
@@ -53,8 +86,11 @@
     function show() {
       quiz.textContent = '';
       if (number === questions.length) {
+        clearInterval(clock);
         add('h3', 'Your score: ' + score + ' / ' + questions.length);
-        add('button', 'Try again').onclick = () => { number = 0; score = 0; show(); };
+        const again = add('button', 'Try again');
+        again.className = 'main';
+        again.onclick = start;
         return;
       }
       const item = questions[number];
@@ -70,10 +106,15 @@
           button.className = 'wrong';
           button.textContent += ' ❌';
         }
-        add('button', 'Next').onclick = () => { number++; show(); };
+        const next = add('button', 'Next');
+        next.className = 'main';
+        next.onclick = () => { number++; show(); };
       });
     }
-    show();
+    timer.textContent = '⏱ ' + questions.length + ' minutes for ' + questions.length + ' questions';
+    const begin = add('button', 'Start quiz');
+    begin.className = 'main';
+    begin.onclick = start;
   </script>
 </body>
 </html>
