@@ -10,21 +10,29 @@
            background: var(--tg-theme-bg-color, #fff); color: var(--tg-theme-text-color, #000); }
     button { display: block; width: 100%; margin: 8px 0; padding: 12px; font-size: 16px;
              border: 1px solid #888; border-radius: 8px; background: #f2f2f2; color: #000; }
+    #quiz p { white-space: pre-line; }
     button.right { background: #b7ebc0; }
     button.wrong { background: #f6b8b8; }
   </style>
 </head>
 <body>
   <h2>PYQ MCQ Quiz</h2>
-  <p><i>Sample questions, not from a real exam paper.</i></p>
+  <p><i>10 questions from your paper. Answers are not from an official key.</i></p>
   <div id="quiz"></div>
 
   <script>
     // answer: 0 = first option, 1 = second, 2 = third, 3 = fourth
     const questions = [
-      { q: "Which is a prime number?", options: ["4", "6", "7", "9"], answer: 2 },
-      { q: "Which gas do plants take in for photosynthesis?", options: ["Oxygen", "Carbon dioxide", "Nitrogen", "Hydrogen"], answer: 1 },
-      { q: "What is the SI unit of force?", options: ["Newton", "Joule", "Watt", "Pascal"], answer: 0 }
+      {"q": "Which of the following statements are correct with regard to 'Khelo India Youth Games 2023' which were held in January 2024?\nA. They were held in four cities of Tamil Nadu.\nB. Conventional sports such as badminton and volleyball were a part of the games.\nC. This is the second time that Khelo India Youth Games were held in South India.\nD. Traditional sports such as kabaddi and yogasana were part of the Khelo India Youth Games 2023.", "options": ["A and B only", "C and D only", "A, B and C only", "A, B and D only"], "answer": 3},
+      {"q": "Who among the following was appointed as the new Comptroller and Auditor General of India in November 2024?", "options": ["Shashi Kant Sharma", "K. Sanjay Murthy", "Girish Chandra Murmu", "C.G. Somaiah"], "answer": 1},
+      {"q": "Where did the 13th Ministerial Conference of the World Trade Organization (WTO) take place during February–March 2024?", "options": ["Geneva", "New Delhi", "Belarus", "Abu Dhabi"], "answer": 3},
+      {"q": "Which of the following statements is/are true in relation to Nari Shakti Vandan Adhiniyam, 2023?\nA. Nari Shakti Vandan Adhiniyam, 2023 seeks to reserve one-third of total seats for women in both the Houses of Parliament and state legislative assemblies.\nB. It was the 104th Constitutional Amendment Act.", "options": ["A only", "B only", "Both A and B", "Neither A nor B"], "answer": 3},
+      {"q": "Which of the following statements is/are true in relation to UNESCO's Creative Cities Network?\nA. Kozhikode in Kerala was included as a 'city of literature' in 2023.\nB. Jodhpur in Rajasthan was included as a 'city of music' in 2023.", "options": ["Neither A nor B", "Both A and B", "A only", "B only"], "answer": 2},
+      {"q": "Which of the following statements is/are true with regard to IITs?\nA. India and UAE signed an MOU to establish the first campus of IIT Delhi in Abu Dhabi in 2023.\nB. IIT Madras opened its offshore campus in Zanzibar in 2023.", "options": ["A only", "B only", "Both A and B", "Neither A nor B"], "answer": 2},
+      {"q": "Which of the following statements are true in relation to North Atlantic Treaty Organization (NATO)?\nA. As of March 2024, NATO has 32 member countries.\nB. Sweden joined NATO in 2024.\nC. NATO headquarters is located at Paris.\nD. Switzerland is a NATO member.", "options": ["A and B only", "A, B and C only", "A, B, C and D", "C and D only"], "answer": 0},
+      {"q": "Match the following in relation to the 70th National Film Awards, 2024:\nA. Best feature film\nB. Best actor\nC. Best director\nD. Best popular film\n\nI. Rishab Shetty\nII. Kantara\nIII. Aattam\nIV. Salil Chowdhury\nV. Sooraj Barjatya", "options": ["A-II; B-I; C-IV; D-III", "A-III; B-V; C-IV; D-II", "A-III; B-IV; C-V; D-II", "A-III; B-I; C-V; D-II"], "answer": 3},
+      {"q": "Arrange the following states in ascending order based on number of assembly seats in each state as of March 2024:\nA. Assam\nB. Telangana\nC. Chhattisgarh\nD. Jharkhand\nE. Uttarakhand", "options": ["E, D, A, B, C", "E, D, C, B, A", "A, C, B, D, E", "C, E, B, D, A"], "answer": 1},
+      {"q": "Who among the following assumed the charge as the new Cabinet Secretary of India in August 2024?", "options": ["Dr. T.V. Somanathan", "N.R. Pillai", "M.K. Vellodi", "Rajiv Gauba"], "answer": 0}
     ];
 
     if (window.Telegram && Telegram.WebApp) {
