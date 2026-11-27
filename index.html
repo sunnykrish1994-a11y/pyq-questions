@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <title>PYQ MCQ Quiz</title>
+  <style>
+    body { font-family: sans-serif; padding: 16px; max-width: 600px; margin: auto;
+           background: var(--tg-theme-bg-color, #fff); color: var(--tg-theme-text-color, #000); }
+    button { display: block; width: 100%; margin: 8px 0; padding: 12px; font-size: 16px;
+             border: 1px solid #888; border-radius: 8px; background: #f2f2f2; color: #000; }
+    button.right { background: #b7ebc0; }
+    button.wrong { background: #f6b8b8; }
+  </style>
+</head>
+<body>
+  <h2>PYQ MCQ Quiz</h2>
+  <p><i>Sample questions, not from a real exam paper.</i></p>
+  <div id="quiz"></div>
+
+  <script>
+    // answer: 0 = first option, 1 = second, 2 = third, 3 = fourth
+    const questions = [
+      { q: "Which is a prime number?", options: ["4", "6", "7", "9"], answer: 2 },
+      { q: "Which gas do plants take in for photosynthesis?", options: ["Oxygen", "Carbon dioxide", "Nitrogen", "Hydrogen"], answer: 1 },
+      { q: "What is the SI unit of force?", options: ["Newton", "Joule", "Watt", "Pascal"], answer: 0 }
+    ];
+
+    if (window.Telegram && Telegram.WebApp) {
+      Telegram.WebApp.ready();
+      Telegram.WebApp.expand();
+    }
+
+    const quiz = document.getElementById('quiz');
+    let number = 0, score = 0;
+
+    function add(tag, text) {
+      const el = document.createElement(tag);
+      el.textContent = text;
+      quiz.appendChild(el);
+      return el;
+    }
+
+    function show() {
+      quiz.textContent = '';
+      if (number === questions.length) {
+        add('h3', 'Your score: ' + score + ' / ' + questions.length);
+        add('button', 'Try again').onclick = () => { number = 0; score = 0; show(); };
+        return;
+      }
+      const item = questions[number];
+      add('p', 'Q' + (number + 1) + '. ' + item.q);
+      const buttons = item.options.map(text => add('button', text));
+      buttons.forEach((button, i) => button.onclick = () => {
+        buttons.forEach(b => b.disabled = true);
+        buttons[item.answer].className = 'right';
+        buttons[item.answer].textContent += ' ✅';
+        if (i === item.answer) {
+          score++;
+        } else {
+          button.className = 'wrong';
+          button.textContent += ' ❌';
+        }
+        add('button', 'Next').onclick = () => { number++; show(); };
+      });
+    }
+    show();
+  </script>
+</body>
+</html>
