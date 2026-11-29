@@ -20,6 +20,16 @@
     button.main { background: #4f46e5; border-color: #4f46e5; color: #fff; }
     button.right { background: #bbf7d0; border-color: #16a34a; }
     button.wrong { background: #fecaca; border-color: #dc2626; }
+    #quiz button:not(.main):not(.skip):nth-of-type(1) { background: #e0f2fe; border-color: #0284c7; }
+    #quiz button:not(.main):not(.skip):nth-of-type(2) { background: #fef9c3; border-color: #ca8a04; }
+    #quiz button:not(.main):not(.skip):nth-of-type(3) { background: #f3e8ff; border-color: #9333ea; }
+    #quiz button:not(.main):not(.skip):nth-of-type(4) { background: #ffedd5; border-color: #ea580c; }
+    #quiz button.right { background: #86efac !important; border-color: #15803d !important; }
+    #quiz button.wrong { background: #fca5a5 !important; border-color: #b91c1c !important; }
+    button.skip { background: #64748b; border-color: #64748b; color: #fff; }
+    .thumb { font-size: 80px; text-align: center; animation: pop .6s ease-out; }
+    @keyframes pop { 0% { transform: scale(0) rotate(-30deg); } 70% { transform: scale(1.3) rotate(10deg); }
+                     100% { transform: scale(1); } }
   </style>
 </head>
 <body>
@@ -78,7 +88,7 @@
     }
 
     const quiz = document.getElementById('quiz');
-    let number = 0, score = 0;
+    let number = 0, score = 0, wrong = 0, skipped = 0;
 
     const secondsPerQuestion = 60;   // change this to give more or less time
     const timer = document.getElementById('timer');
@@ -98,6 +108,8 @@
     function start() {
       number = 0;
       score = 0;
+      wrong = 0;
+      skipped = 0;
       endTime = Date.now() + questions.length * secondsPerQuestion * 1000;
       clearInterval(clock);
       clock = setInterval(tick, 500);
@@ -113,10 +125,13 @@
     }
 
     function show() {
+      window.scrollTo(0, 0);
       quiz.textContent = '';
       if (number === questions.length) {
         clearInterval(clock);
-        add('h3', 'Your score: ' + score + ' / ' + questions.length);
+        add('h3', '🏆 Your score: ' + score + ' / ' + questions.length);
+        add('h3', '👍 Right: ' + score + '   👎 Wrong: ' + wrong + '   ⏭ Skipped: ' + skipped +
+          '   ⌛ Not reached: ' + (questions.length - score - wrong - skipped));
         const again = add('button', 'Try again');
         again.className = 'main';
         again.onclick = start;
@@ -125,19 +140,27 @@
       const item = questions[number];
       add('p', 'Q' + (number + 1) + ' of ' + questions.length + ' (paper Q' + item.n + ')\n' + item.q);
       const buttons = item.options.map(text => add('button', text));
+      const skip = add('button', 'Skip ⏭');
+      skip.className = 'skip';
+      skip.onclick = () => { skipped++; number++; show(); };
       buttons.forEach((button, i) => button.onclick = () => {
+        skip.remove();
         buttons.forEach(b => b.disabled = true);
         buttons[item.answer].className = 'right';
         buttons[item.answer].textContent += ' ✅';
         if (i === item.answer) {
           score++;
         } else {
+          wrong++;
           button.className = 'wrong';
           button.textContent += ' ❌';
         }
+        const thumb = add('div', i === item.answer ? '👍' : '👎');
+        thumb.className = 'thumb';
         const next = add('button', 'Next');
         next.className = 'main';
         next.onclick = () => { number++; show(); };
+        next.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       });
     }
     timer.textContent = '⏱ ' + questions.length + ' minutes for ' + questions.length + ' questions';
